@@ -2,6 +2,34 @@
 <html>
     <head>
         <title>My Game Profile</title>
+
+        <style>
+            body {
+                font-family: Arial, Helvetica, sans-serif;
+                background: rgb(228, 184, 193);
+                text-align: center;
+                padding: 30px;
+            }
+
+            h1 {
+                color: rgb(189, 13, 42);
+            }
+
+            button {
+                background: rgb(226, 9, 92);
+                color: rgb(233, 192, 209);
+                padding: 10px 25px;
+                border-radius: 20px;
+            }
+
+            div {
+                border: 1px solid rgb(231, 83, 108);
+                width: 280px;
+                margin: 6px auto;
+                padding: 8px 12px;
+                border-radius: 8px;
+            }
+        </style>
     </head>
     <body>
         <h1>🌺My Game Profile🌺</h1>
@@ -49,6 +77,35 @@
 
                  document.getElementById("rank").innerHTML = rank;
 
+                 var hour = new Date().getHours();
+
+                 var greeting;
+                 if (hour < 12) {
+                    greeting = "🌺~Good Morning~🌺";
+
+                 }
+
+                 else if (hour < 17) {
+                    greeting = "🌺~Good Afternoon~🌺"
+
+                 }
+
+                 else {
+                    greeting = "🌺~Good Evening~🌺"
+
+                 }
+
+                 document.getElementById("greeting").innerHTML = greeting
+
+                 var stars = "";
+                 var count = 0;
+                 while (count < 5) {
+                    stars = stars + "* "
+                    count = count + 1;
+
+                 }
+
+                 document.getElementById("stars").innerHTML = stars;
             }
         </script>
     </body>
