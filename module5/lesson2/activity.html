@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>My Planet</title>
+    </head>
+    <body>
+        <h1>My Starry Galaxy And Planets</h1>
+        <p>Use a JS telescope and find all the planets!</p>
+        <button onclick="showplanet()">Show Planets</button>
+        <div>
+            <div id="planet1"></div>
+            <div id="planet2"></div>
+            <div id="planet3"></div>
+            <div id="planet4"></div>
+        </div>
+
+        <script>
+            class Planet {
+                constructor(name,fact) {
+                    this.name = name
+                    this.fact = fact
+                }
+                describe() {
+                    return this.name + " : " + this.fact
+                }
+            }
+            
+
+            function showplanet() {
+                let jupiter = new Planet("Jupiter","Jupiter is the largest planet in our solar system. The Great Red Spot: Jupiter's iconic giant red storm has been raging for hundreds of years. It is large enough to swallow Earth whole, though it has been slowly shrinking over time.")
+            }
+            document.getElementById("planet1").innerHTML = "<div> <div class='planet-name'>" + jupiter.name + "</div>" +"<div class='planet-fact'>" + jupiter.describe() + "</div></div>";
+        </script>
+    </body>
+</html>
