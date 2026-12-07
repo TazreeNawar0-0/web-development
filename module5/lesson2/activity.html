@@ -27,9 +27,11 @@
             
 
             function showplanet() {
-                let jupiter = new Planet("Jupiter","Jupiter is the largest planet in our solar system. The Great Red Spot: Jupiter's iconic giant red storm has been raging for hundreds of years. It is large enough to swallow Earth whole, though it has been slowly shrinking over time.")
+                let jupiter = new Planet("Jupiter"," is the largest planet in our solar system. The Great Red Spot: Jupiter's iconic giant red storm has been raging for hundreds of years. It is large enough to swallow Earth whole, though it has been slowly shrinking over time.")
+
+                document.getElementById("planet1").innerHTML = "<div> <div class='planet-name'>" + jupiter.name + "</div>" + "<div class='planet-fact'>" + jupiter.describe() + "</div></div>"; 
             }
-            document.getElementById("planet1").innerHTML = "<div> <div class='planet-name'>" + jupiter.name + "</div>" +"<div class='planet-fact'>" + jupiter.describe() + "</div></div>";
+           
         </script>
     </body>
 </html>
