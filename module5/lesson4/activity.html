@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>JS in Detail</title>
+    </head>
+    <body>
+        <h1><i>What type is it?</i></h1>
+        <button onclick="checkType()"><i>Reveal Types</i></button>
+        <div id="result"></div>
+
+        <h2><i>Switch the Types</i></h2>
+        <button onclick="toStr()"><i>Turn into Text</i></button>
+        <div id="result1"><i></i></div>
+
+        <script>
+            function checkType() {
+                document.getElementById("result").innerHTML =
+                "Score 100 - type: " + typeof 100 + "<br>" +
+                "Name 'Tazree' - type: " + typeof "Tazree" + "<br>" +
+                 "Game Over True - type: " + typeof true + "<br>"
+            }
+
+            function toStr() {
+                var a = 100 
+                document.getElementById("result1").innerHTML = 
+                String(a) + " and the type now is: " + typeof String(a)
+            }
+        </script>
+    </body>
+</html>
