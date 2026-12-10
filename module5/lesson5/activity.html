@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>My Delivery Tracker</title>
+    </head>
+    <body>
+        <h1><i>My Cute Delivery Tracker</i></h1>
+        <button onclick="saveOrder()"><i>Save Order</i></button>
+        <p id="json-text"><i>JSON Text:</i></p>
+        <p id="loaded-item"><i>Loaded Item:</i></p>
+        <p id="loaded-price"><i>Loaded Price:</i></p>
+
+        <script>
+            var order = {
+                item: "Pizza",
+                price: 5,
+                shop: "My Snack Shop"
+            }
+
+            function saveOrder() {
+                var jsonText = JSON.stringify(order)
+                document.getElementById("json-text").innerHTML = jsonText
+
+                var loadedOrder = JSON.parse(jsonText)
+                document.getElementById("loaded-item").innerHTML = loadedOrder.item
+                document.getElementById("loaded-price").innerHTML = loadedOrder.price
+
+            }
+        </script>
+    </body>
+</html>
