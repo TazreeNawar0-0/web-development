@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: aliceblue;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            color: navy;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+            border: 2px solid navy;
+            border-radius: 6px;
+            width: 220px;
+        }
+
+        button {
+            background: navy;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        #timer {
+            color: grey;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Lucky Draw</h1>
+    <p>Enter your name and guess a number to win!</p>
+    <input type="text" id="name" placeholder="Enter your name" required/>
+
+    <br>
+
+    <p id="msg-name"></p>
+    <input type="number" id="number" placeholder="Guess the number 1-10" min="1" max="10" required>
+
+    <br>
+
+    <p id="msg-number"></p>
+    <button onclick="checkForm()">Try My ~Luck~</button>
+    <p id="result"></p>  
+
+    <script>
+
+        function checkForm() {
+            var name = document.getElementById("name").value;
+            var guess = document.getElementById("number").value;
+            var ok = true;
+
+            if (name == "") {
+               document.getElementById("msg-name").textContent = "Please Enter Your Very Cute Name!:)";
+               document.getElementById("msg-name").style.color = "red";
+               ok = false;
+            }
+
+            else {
+              document.getElementById("msg-name").textContent = "Wow! Such A Cute Name!:)";
+              document.getElementById("msg-name").style.color = "green";  
+            }
+
+            if (guess == "") {
+                document.getElementById("msg-number").textContent = "Please Enter Your Guess!:)";
+                document.getElementById("msg-number").style.color = "red";
+                ok = false;
+            }
+
+            else {
+                document.getElementById("msg-number").textContent = "Wow! Great Guess! Your Guess Is Saved!:)";
+                document.getElementById("msg-number").style.color = "green";
+            }
+
+            if (ok == true) {
+                var lucky = Math.floor(Math.random()*10) + 1;
+                if (guess == lucky) {
+                  document.getElementById("result").textContent = "You Win, " + name + "!! The Lucky Number Was " + lucky;
+                  document.getElementById("result").style.color = "green";
+                }
+
+                else {
+                    document.getElementById("result").textContent = "Sooo Close, " + name + "!! The Lucky Number Was " + lucky;
+                    document.getElementById("result").style.color = "blue";
+                }
+            }
+        }
+
+    </script>
+    
+</body>
+
+</html>
