@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Area Calculator</title>
+    </head>
+    <body>
+        <script>
+            var choice = prompt("Welcome to the Area Calculator! \nPlease Enter Your Choice \n1. Area of RECTANGLE \n2. Area of CIRCLE \n3. Area of TRIANGLE");
+
+            if(choice == 1) {
+                var length = prompt("Enter the Length of the RECTANGLE:");
+                var width = prompt("Enter the Width of the RECTANGLE:");
+                var area = length * width;
+                alert("The area of the RECTANGLE is " + area)
+            }
+
+            else if(choice == 2) {
+                var radius = prompt("Enter the Radius of the CIRCLE:");
+                var area = 3.1416 * radius * radius;
+                alert("The area of the CIRCLE is " + area)
+            }
+
+            else if(choice == 3) {
+                var base = prompt("Enter the Base of the TRIANGLE:");
+                var height = prompt("Enter the Height of the TRIANGLE:");
+                var area = 0.5 * base * height;
+                alert("The area of the TRIANGLE is " + area)
+
+            }
+
+            else {
+                alert("INVALID CHOICE. Please choose either 1, 2 or 3 please :)")
+            }
+        </script>
+    </body>
+</html>
