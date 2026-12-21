@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>TO DO LIST APP</title>
+    </head>
+    <body>
+        <h1>Add Your TO DO LIST Here</h1>
+        <form id="myForm">
+            <input id="myInput" type="text" required>
+            <button>Add</button>
+        </form>
+
+        <h2>TO DO LIST</h2>
+        <ul id="myItem"></ul>
+
+         <script>
+            var myForm = document.getElementById("myForm");
+            var myInput = document.getElementById("myInput");
+            var myItem = document.getElementById("myItem"); 
+
+            myForm.addEventListener("submit", function(event) {
+              event.preventDefault();
+              createItem(myInput.value);
+            });
+
+            function createItem(Item) {
+              var items = `<li>${item} <button onclick="deleteitem(this)">Delete</button></li>`;
+              myItem.insertAdjacentHTML("beforeend", items);
+              myInput.value = "";
+              myInput.focus();
+            }
+            
+            function deleteitem(item) {
+                item.parentElement.remove();
+            } 
+
+         </script>
+        
+    </body>
+</html>
