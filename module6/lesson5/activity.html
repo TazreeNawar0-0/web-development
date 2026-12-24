@@ -1,50 +1,93 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <title>Pinkie Stopwatch</title>
 
-        <style>
-            body {
-                font-family: Arial, Helvetica, sans-serif;
-                background: rgb(236, 141, 160);
-                text-align: center;
-                color: crimson;
-                padding: 30px;
+<head>
+    <title>Pinkie Stopwatch</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: rgb(236, 141, 160);
+            text-align: center;
+            color: crimson;
+            padding: 30px;
+        }
+
+        div {
+            border: 2px solid rgb(105, 12, 31);
+            width: 240px;
+            margin: 16px auto;
+            padding: 16px;
+            border-radius: 10px;
+            background: rgb(247, 198, 198);
+        }
+
+        button {
+            margin: 4px;
+            padding: 6px 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div>
+        <h1>🌺Pinkie Stopwatch🌺</h1>
+        <p><span id="seconds">00</span>:<span id="milliseconds">00</span></p>
+        <button id="start">🌺~START~🌺</button>
+        <button id="stop">🌺~STOP~🌺</button>
+        <button id="reset">🌺~RESET~🌺</button>
+    </div>
+
+    <script>
+        window.onload = function () {
+            var seconds = 0;
+            var milliseconds = 0;
+            var appendSeconds = document.getElementById("seconds");
+            var appendMilliseconds = document.getElementById("milliseconds");
+
+            // Matched these variable names to the onclick events below
+            var buttonStart = document.getElementById("start");
+            var buttonStop = document.getElementById("stop");
+            var buttonReset = document.getElementById("reset");
+
+            // Matched capitalization to 'Interval' used below
+            var Interval;
+
+            buttonStart.onclick = function () {
+                clearInterval(Interval);
+                Interval = setInterval(startTimer, 10);
+            };
+
+            buttonStop.onclick = function () {
+                clearInterval(Interval);
+            };
+
+            buttonReset.onclick = function () {
+                clearInterval(Interval);
+                milliseconds = 0;
+                seconds = 0;
+                // Removed the accidental space in appendMilliseconds
+                appendMilliseconds.innerHTML = "00";
+                appendSeconds.innerHTML = "00";
+            };
+
+            function startTimer() {
+                milliseconds++;
+                if (milliseconds <= 9) {
+                    appendMilliseconds.innerHTML = "0" + milliseconds;
+                }
+                if (milliseconds > 9) {
+                    appendMilliseconds.innerHTML = milliseconds;
+                }
+                if (milliseconds > 99) {
+                    seconds++;
+                    appendSeconds.innerHTML = seconds <= 9 ? "0" + seconds : seconds;
+                    milliseconds = 0;
+                    appendMilliseconds.innerHTML = "00";
+                }
             }
-        
-            div {
-                border: 2px solid rgb(105, 12, 31);
-                width: 200px;
-                margin: 16px auto;
-                padding: 12px;
-                border-radius: 10px;
-                background: rgb(247, 198, 198);
-            }
-        </style>
-    </head>
-    <body>
-        <div>
-            <h1>🌺Pinkie Stopwatch🌺</h1>
-            <p><span id="seconds">00</span>:<span id="milliseconds">00</span></p>
-            <button id="start">🌺~START~🌺</button>
-            <button id="stop">🌺~STOP~🌺</button>
-            <button id="reset">🌺~RESET~🌺</button>
+        };
+    </script>
+</body>
 
-        </div>
-
-        <script>
-            window.onload = function () {
-                var seconds = 0;
-                var milliseconds = 0;
-                var appendSeconds = document.getElementById("seconds");
-                var appendMilliseconds = document.getElementById("milliseconds");
-                var start = document.getElementById("start");
-                var stop = document.getElementById("stop");
-                var reset = document.getElementById("reset");
-                var interval;
-
-
-            }
-        </script>
-    </body>
 </html>
