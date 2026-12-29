@@ -99,3 +99,15 @@ h1 {
     color: var(--orange);
 }
 
+.label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1rem;
+    text-transform: uppercase;
+    color: var(--orange);
+}
+
+.big {
+    font-size: 1.5rem;
+    line-height: 1.5;
+}
